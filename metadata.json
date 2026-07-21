@@ -1,0 +1,6 @@
+{
+  "name": "FRY GUYS Cinematic Experience",
+  "description": "A cinematic storytelling experience for FRY GUYS premium frozen food.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

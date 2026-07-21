@@ -1,0 +1,102 @@
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Playfair Display", ui-serif, Georgia, serif;
+}
+
+
+@layer utilities {
+  .outline-text {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+  }
+}
+
+@layer base {
+
+  :root {
+    --background: 24 67% 3%;
+    --foreground: 32 100% 93%;
+  }
+  
+  html,
+  body {
+    background-color: #0a0502;
+    color: #ffeedd;
+    overscroll-behavior: none;
+    scroll-behavior: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  body::-webkit-scrollbar {
+    display: none;
+  }
+  body {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+::selection { background: rgba(251, 188, 4, .45); color: #fff8ed; }
+
+a, button { -webkit-tap-highlight-color: transparent; }
+a:focus-visible, button:focus-visible { outline: 2px solid #fbbc04; outline-offset: 4px; }
+
+#the-story, #experience {
+  background-image: radial-gradient(circle at 75% 45%, rgba(251, 188, 4, .055), transparent 32%);
+}
+
+#our-cuts, #coverage, #contact {
+  background-image: linear-gradient(120deg, rgba(255,255,255,.018) 1px, transparent 1px), linear-gradient(30deg, rgba(251,188,4,.025), transparent 35%);
+  background-size: 42px 42px, auto;
+}
+
+.film-frame::before,
+.film-frame::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  z-index: 70;
+  width: 100%;
+  height: clamp(18px, 4.5vh, 54px);
+  background: #030100;
+  pointer-events: none;
+}
+.film-frame::before { top: 0; }
+.film-frame::after { bottom: 0; }
+
+.eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 2rem;
+  height: 1px;
+  margin: 0 .7rem .28rem 0;
+  background: currentColor;
+  opacity: .7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
+}
+
+@utility transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+@utility perspective-* {
+  perspective: --value(string);
+}
+
+@keyframes scroll-down {
+  0% { transform: scaleY(0); transform-origin: top; }
+  50% { transform: scaleY(1); transform-origin: top; }
+  50.1% { transform: scaleY(1); transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+.animate-scroll-down {
+  animation: scroll-down 2s infinite ease-in-out;
+}

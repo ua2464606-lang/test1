@@ -49,7 +49,7 @@ export const PremiumUI = () => {
         <Logo />
         <div className="flex items-center gap-2 md:gap-5">
           <a href="https://wa.me/923343158739" target="_blank" rel="noopener noreferrer" className="hidden sm:inline-flex items-center rounded-full border border-[#fbbc04]/70 bg-[#fbbc04] px-5 py-3 text-[10px] font-black uppercase tracking-[.18em] text-[#160b03] shadow-[0_8px_24px_rgba(251,188,4,.2)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#ffcf42] hover:shadow-[0_12px_30px_rgba(251,188,4,.32)]">
-            Order now
+            Send query
           </a>
           <button aria-label="Open navigation menu" onClick={() => setMenuOpen(true)} className="flex items-center gap-3 text-[#ffeedd] font-sans text-[10px] md:text-xs tracking-[0.3em] uppercase hover:text-white transition-colors duration-500 group drop-shadow-md border border-white/10 bg-black/20 px-4 py-3 md:px-6 rounded-full hover:bg-white/5 hover:border-[#fbbc04]/40">
             Menu 
